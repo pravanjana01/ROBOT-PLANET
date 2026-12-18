@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robot Planet - AI Adventure</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header class="navbar">
+    <a class="logo" href="#home">🤖 ROBOT PLANET</a>
+    <nav>
+      <a href="#world">Explore</a>
+      <a href="#missions">Missions</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#robotlab">Robot Lab</a>
+    </nav>
+    <button class="sound-btn" id="soundToggle">🔊 Sound On</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">A NEW WORLD OF DISCOVERY</span>
+        <h1>WELCOME TO<br><span>ROBOT PLANET</span></h1>
+        <p>Explore a magical world where robots talk, challenges come alive, and every mission makes you smarter!</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#world">🚀 Start Adventure</a>
+          <button class="secondary-btn" id="meetRobot">Meet Your Robot</button>
+        </div>
+        <div class="stats">
+          <div><strong id="heroLevel">01</strong><small>YOUR LEVEL</small></div>
+          <div><strong id="heroPoints">000</strong><small>STAR POINTS</small></div>
+          <div><strong id="heroMissions">00</strong><small>MISSIONS DONE</small></div>
+        </div>
+      </div>
+
+      <div class="hero-robot">
+        <div class="planet-ring"></div>
+        <div class="robot-face" id="mainRobot">
+          <div class="antenna"></div>
+          <div class="robot-ear left"></div>
+          <div class="robot-ear right"></div>
+          <div class="robot-eyes"><i></i><i></i></div>
+          <div class="robot-mouth"></div>
+          <div class="robot-body">
+            <span>★</span>
+            <small>R-01</small>
+          </div>
+        </div>
+        <div class="floating-tag tag-one">HELLO, HUMAN!</div>
+        <div class="floating-tag tag-two">AI POWER ⚡</div>
+      </div>
+    </section>
+
+    <section class="robot-message panel">
+      <div class="mini-robot">🤖</div>
+      <div>
+        <span class="eyebrow">YOUR ADVENTURE GUIDE</span>
+        <h2 id="robotTitle">Hello, Explorer!</h2>
+        <p id="robotMessage">I am Robo, your adventure companion. Ready to explore my planet?</p>
+      </div>
+      <button class="speak-btn" id="speakMessage">🔊 Listen</button>
+    </section>
+
+    <section class="section" id="world">
+      <div class="section-heading">
+        <span class="eyebrow">CHOOSE YOUR DESTINATION</span>
+        <h2>Explore the <span>Robot Universe</span></h2>
+        <p>Every planet has a secret. Choose one and discover it!</p>
+      </div>
+      <div class="world-grid">
+        <article class="world-card purple">
+          <div class="card-art">🌋</div>
+          <h3>Volcano Planet</h3>
+          <p>Discover energy, science and amazing machines.</p>
+          <button class="small-btn explore-btn" data-place="Volcano Planet">Explore Planet ↗</button>
+        </article>
+        <article class="world-card blue">
+          <div class="card-art">🪐</div>
+          <h3>Galaxy City</h3>
+          <p>Travel through space and meet future technology.</p>
+          <button class="small-btn explore-btn" data-place="Galaxy City">Explore Planet ↗</button>
+        </article>
+        <article class="world-card green">
+          <div class="card-art">🌳</div>
+          <h3>Eco Planet</h3>
+          <p>Learn how robots can help protect our Earth.</p>
+          <button class="small-btn explore-btn" data-place="Eco Planet">Explore Planet ↗</button>
+        </article>
+        <article class="world-card pink">
+          <div class="card-art">🏙️</div>
+          <h3>Future City</h3>
+          <p>See smart homes, AI cars and robot helpers.</p>
+          <button class="small-btn explore-btn" data-place="Future City">Explore Planet ↗</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section missions-section" id="missions">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR NEXT CHALLENGE</span>
+        <h2>Adventure <span>Missions</span></h2>
+        <p>Complete challenges and collect your star points.</p>
+      </div>
+      <div class="mission-grid">
+        <article class="mission-card">
+          <span class="mission-icon">🔍</span>
+          <span class="mission-label">MISSION 01</span>
+          <h3>AI Detective</h3>
+          <p>Find the hidden answers about Artificial Intelligence.</p>
+          <button class="primary-btn mission-start" data-mission="detective">Start Mission</button>
+        </article>
+        <article class="mission-card">
+          <span class="mission-icon">🧩</span>
+          <span class="mission-label">MISSION 02</span>
+          <h3>Memory Master</h3>
+          <p>Remember the symbols and match the hidden pairs.</p>
+          <button class="primary-btn mission-start" data-mission="memory">Start Mission</button>
+        </article>
+        <article class="mission-card">
+          <span class="mission-icon">⚡</span>
+          <span class="mission-label">MISSION 03</span>
+          <h3>Speed Challenge</h3>
+          <p>Answer quick science questions and test your knowledge.</p>
+          <button class="primary-btn mission-start" data-mission="speed">Start Mission</button>
+        </article>
+      </div>
+      <div class="mission-result" id="missionResult" aria-live="polite">
+        <span class="result-emoji">🛰️</span>
+        <h3>Mission Control</h3>
+        <p>Choose a mission above to begin your adventure.</p>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="section-heading">
+        <span class="eyebrow">THINK • ANSWER • WIN</span>
+        <h2>Robot <span>Quiz Arena</span></h2>
+        <p>20 questions are waiting for you. How many can you answer?</p>
+      </div>
+      <div class="quiz-box">
+        <div class="quiz-top">
+          <span id="questionCount">QUESTION 01 / 20</span>
+          <span id="quizScore">⭐ 0 POINTS</span>
+        </div>
+        <div class="progress-track"><div id="quizProgress"></div></div>
+        <div class="quiz-robot">🤖</div>
+        <h3 id="questionText">Ready to test your knowledge, Explorer?</h3>
+        <div class="answer-grid" id="answerOptions"></div>
+        <p id="quizFeedback" aria-live="polite">Choose the correct answer!</p>
+        <button class="primary-btn" id="nextQuestion" disabled>Next Question →</button>
+        <button class="secondary-btn hidden" id="restartQuiz">Play Again ↻</button>
+      </div>
+    </section>
+
+    <section class="section robot-lab" id="robotlab">
+      <div class="section-heading">
+        <span class="eyebrow">CREATIVE ROBOTICS STUDIO</span>
+        <h2>Build Your <span>Own Robot</span></h2>
+        <p>Choose your robot's look and give it a name!</p>
+      </div>
+      <div class="builder">
+        <div class="robot-preview">
+          <div class="custom-robot" id="customRobot">
+            <div class="custom-antenna"></div>
+            <div class="custom-eyes"><i></i><i></i></div>
+            <div class="custom-mouth"></div>
+            <div class="custom-chest">★</div>
+          </div>
+          <h3 id="previewName">ROBO FRIEND</h3>
+          <p>Your new robot is ready!</p>
+        </div>
+        <div class="builder-controls">
+          <label for="robotName">Robot Name</label>
+          <input id="robotName" maxlength="16" placeholder="Enter a robot name">
+          <label>Choose Robot Colour</label>
+          <div class="color-options">
+            <button class="color-dot selected" data-color="#36d9ff" style="--dot:#36d9ff" aria-label="Blue"></button>
+            <button class="color-dot" data-color="#b77bff" style="--dot:#b77bff" aria-label="Purple"></button>
+            <button class="color-dot" data-color="#ff78b7" style="--dot:#ff78b7" aria-label="Pink"></button>
+            <button class="color-dot" data-color="#65e6a5" style="--dot:#65e6a5" aria-label="Green"></button>
+            <button class="color-dot" data-color="#ffbd59" style="--dot:#ffbd59" aria-label="Orange"></button>
+          </div>
+          <label for="robotPower">Choose Robot Power</label>
+          <select id="robotPower">
+            <option>Super Intelligence</option>
+            <option>Space Explorer</option>
+            <option>Eco Guardian</option>
+            <option>Speed Master</option>
+          </select>
+          <button class="primary-btn" id="createRobot">✨ Create My Robot</button>
+          <p id="builderFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section chat-section" id="chat">
+      <div class="section-heading">
+        <span class="eyebrow">TALK TO YOUR ROBOT</span>
+        <h2>Robo <span>Chat Zone</span></h2>
+        <p>Ask Robo something. It has a few surprises for you!</p>
+      </div>
+      <div class="chat-box">
+        <div class="chat-header"><span>🟢 ROBO IS ONLINE</span><span>AI FRIEND • R-01</span></div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+          <div class="chat-bubble bot-bubble">Hello Explorer! Ask me about AI, robots, space or science. 🚀</div>
+        </div>
+        <div class="quick-questions">
+          <button data-question="What is AI?">What is AI?</button>
+          <button data-question="Tell me a robot joke">Robot joke</button>
+          <button data-question="Tell me about space">Space facts</button>
+        </div>
+        <form id="chatForm" class="chat-input">
+          <input id="chatInput" placeholder="Type your message..." autocomplete="off">
+          <button type="submit">Send ➤</button>
+          <button type="button" id="voiceInput" title="Voice input">🎤</button>
+        </form>
+        <p class="chat-note">Robo uses a built-in demo conversation, not a live AI service.</p>
+      </div>
+    </section>
+
+    <section class="final-banner">
+      <div>🏆</div>
+      <h2>Every Explorer Has a Superpower!</h2>
+      <p>Keep learning, keep creating, and make your own future.</p>
+      <a href="#home" class="primary-btn">Back to Planet ↑</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>🤖 ROBOT PLANET — THE AI ADVENTURE</p>
+    <p>Created by <strong>Pravanjana</strong> | Dream • Discover • Create</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
